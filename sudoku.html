@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es" data-letra="grande" data-contraste="suave">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#357462">
+  <title>Sudoku · Rincón de Juegos</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./css/estilos.css">
+  <script src="./js/almacen.js"></script>
+</head>
+<body>
+  <main class="contenedor-juego">
+    <header class="barra-superior">
+      <a href="./index.html" class="btn-volver" aria-label="Volver al inicio">← Inicio</a>
+      <h1 class="titulo-barra">Sudoku</h1>
+      <button type="button" class="btn-icono" id="btn-nuevo-sudoku" title="Nuevo tablero">Nuevo</button>
+    </header>
+
+    <div class="selector-dificultad" role="group" aria-label="Elegí la dificultad">
+      <button type="button" class="chip-dificultad activa" data-dificultad="facil">Fácil</button>
+      <button type="button" class="chip-dificultad" data-dificultad="medio">Medio</button>
+      <button type="button" class="chip-dificultad" data-dificultad="dificil">Difícil</button>
+    </div>
+
+    <div class="barra-info">
+      <span class="pildora-info" id="sudoku-dificultad-txt">Nivel: Fácil</span>
+      <span class="pildora-info" id="sudoku-restantes">Faltan: --</span>
+      <span class="pildora-info" id="sudoku-reloj" hidden>⏱ 00:00</span>
+    </div>
+
+    <div class="mensaje-guia" id="sudoku-mensaje" role="status" aria-live="polite">
+      Tocá una casilla vacía y después elegí un número.
+    </div>
+
+    <section class="tablero-sudoku-wrap" aria-label="Tablero de Sudoku">
+      <div class="tablero-sudoku" id="tablero-sudoku" role="grid"></div>
+    </section>
+
+    <section class="acciones-juego" aria-label="Herramientas">
+      <button type="button" class="btn-accion" id="btn-deshacer">
+        <span class="emoji-acc" aria-hidden="true">↩️</span>
+        <span>Deshacer</span>
+      </button>
+      <button type="button" class="btn-accion" id="btn-notas" aria-pressed="false">
+        <span class="emoji-acc" aria-hidden="true">✏️</span>
+        <span id="txt-notas">Notas: No</span>
+      </button>
+      <button type="button" class="btn-accion" id="btn-pista">
+        <span class="emoji-acc" aria-hidden="true">💡</span>
+        <span>Pista</span>
+      </button>
+      <button type="button" class="btn-accion" id="btn-borrar-celda">
+        <span class="emoji-acc" aria-hidden="true">🧹</span>
+        <span>Borrar</span>
+      </button>
+    </section>
+
+    <section class="teclado-sudoku" id="teclado-sudoku" aria-label="Números del 1 al 9">
+      <!-- Se llena con JS -->
+    </section>
+  </main>
+
+  <!-- Modal: confirmar nuevo tablero -->
+  <div class="modal-fondo" id="modal-nuevo" hidden role="dialog" aria-modal="true" aria-labelledby="titulo-modal-nuevo">
+    <div class="modal-caja">
+      <div class="modal-icono-grande" aria-hidden="true">🌿</div>
+      <h2 class="modal-titulo" id="titulo-modal-nuevo">¿Empezar un Sudoku nuevo?</h2>
+      <p class="modal-subtitulo" id="subtitulo-modal-nuevo">Se va a guardar un tablero recién generado.</p>
+      <div class="modal-botones">
+        <button type="button" class="btn btn-verde btn-ancho" id="btn-confirmar-nuevo">Sí, generar nuevo</button>
+        <button type="button" class="btn btn-suave btn-ancho" id="btn-cancelar-nuevo">Seguir con el actual</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: victoria -->
+  <div class="modal-fondo" id="modal-victoria" hidden role="dialog" aria-modal="true" aria-labelledby="titulo-victoria">
+    <div class="modal-caja">
+      <div class="modal-icono-grande" aria-hidden="true">🎉</div>
+      <h2 class="modal-titulo" id="titulo-victoria">¡Lo completaste!</h2>
+      <p class="modal-subtitulo" id="texto-victoria">¡Qué excelente partida! Lo resolviste con toda la calma.</p>
+      <div class="modal-botones">
+        <button type="button" class="btn btn-verde btn-ancho" id="btn-jugar-otro">Jugar otro Sudoku</button>
+        <a href="./index.html" class="btn btn-suave btn-ancho">Volver al inicio</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/pwa.js"></script>
+  <script src="./js/sudoku.js"></script>
+</body>
+</html>

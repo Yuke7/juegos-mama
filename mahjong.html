@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es" data-letra="grande" data-contraste="suave">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#BD5F46">
+  <title>Mahjong · Rincón de Juegos</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./css/estilos.css">
+  <script src="./js/almacen.js"></script>
+</head>
+<body>
+  <main class="contenedor-juego">
+    <header class="barra-superior">
+      <a href="./index.html" class="btn-volver" aria-label="Volver al inicio">← Inicio</a>
+      <h1 class="titulo-barra">Mahjong</h1>
+      <button type="button" class="btn-icono" id="btn-nuevo-mahjong" title="Nueva partida">Nuevo</button>
+    </header>
+
+    <div class="selector-dificultad tema-terracota" role="group" aria-label="Elegí la dificultad">
+      <button type="button" class="chip-dificultad activa" data-mh-dif="facil">Fácil<span class="sub-chip">52 fichas</span></button>
+      <button type="button" class="chip-dificultad" data-mh-dif="medio">Medio<span class="sub-chip">72 fichas</span></button>
+      <button type="button" class="chip-dificultad" data-mh-dif="dificil">Difícil<span class="sub-chip">96 fichas</span></button>
+    </div>
+
+    <div class="barra-info">
+      <span class="pildora-info" id="mh-restantes">Fichas: 52</span>
+      <span class="pildora-info" id="mh-parejas">Parejas libres: --</span>
+      <span class="pildora-info" id="mh-reloj" hidden>⏱ 00:00</span>
+    </div>
+
+    <div class="mensaje-guia" id="mh-mensaje" role="status" aria-live="polite">
+      Tocá dos fichas iguales que estén iluminadas (libres a un costado).
+    </div>
+
+    <section class="acciones-mahjong" aria-label="Herramientas">
+      <button type="button" class="btn-accion" id="btn-mh-deshacer">
+        <span class="emoji-acc" aria-hidden="true">↩️</span>
+        <span>Deshacer</span>
+      </button>
+      <button type="button" class="btn-accion" id="btn-mh-mezclar">
+        <span class="emoji-acc" aria-hidden="true">🔀</span>
+        <span>Mezclar</span>
+      </button>
+      <button type="button" class="btn-accion" id="btn-mh-pista">
+        <span class="emoji-acc" aria-hidden="true">💡</span>
+        <span>Pista</span>
+      </button>
+    </section>
+
+    <section class="tablero-mahjong-marco" id="marco-mahjong" aria-label="Tablero de Mahjong Solitario">
+      <div class="tablero-mahjong" id="tablero-mahjong"></div>
+    </section>
+
+    <p class="leyenda-mahjong">
+      Las fichas <strong>claritas</strong> están libres para jugar. Las más oscuras se desbloquean al quitar las de encima o del costado.
+    </p>
+  </main>
+
+  <!-- Modal: confirmar nueva partida -->
+  <div class="modal-fondo" id="modal-mh-nuevo" hidden role="dialog" aria-modal="true" aria-labelledby="titulo-mh-nuevo">
+    <div class="modal-caja">
+      <div class="modal-icono-grande" aria-hidden="true">🌸</div>
+      <h2 class="modal-titulo" id="titulo-mh-nuevo">¿Armar un tablero nuevo?</h2>
+      <p class="modal-subtitulo" id="subtitulo-mh-nuevo">Se va a generar una partida nueva con solución garantizada.</p>
+      <div class="modal-botones">
+        <button type="button" class="btn btn-terracota btn-ancho" id="btn-mh-confirmar-nuevo">Sí, empezar nuevo</button>
+        <button type="button" class="btn btn-suave btn-ancho" id="btn-mh-cancelar-nuevo">Seguir jugando</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: victoria -->
+  <div class="modal-fondo" id="modal-mh-victoria" hidden role="dialog" aria-modal="true" aria-labelledby="titulo-mh-victoria">
+    <div class="modal-caja">
+      <div class="modal-icono-grande" aria-hidden="true">🎉</div>
+      <h2 class="modal-titulo" id="titulo-mh-victoria">¡Despejaste todo el tablero!</h2>
+      <p class="modal-subtitulo" id="texto-mh-victoria">¡Qué linda partida! Encontraste todas las parejas.</p>
+      <div class="modal-botones">
+        <button type="button" class="btn btn-terracota btn-ancho" id="btn-mh-jugar-otro">Jugar otra partida</button>
+        <a href="./index.html" class="btn btn-suave btn-ancho">Volver al inicio</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/pwa.js"></script>
+  <script src="./js/mahjong.js"></script>
+</body>
+</html>

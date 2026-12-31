@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es" data-letra="grande" data-contraste="suave">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#357462">
+  <meta name="description" content="Sudoku, Mahjong Solitario y Juego de Palabras pensados para jugar tranquila en el celular.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Juegos">
+  <title>Rincón de Juegos</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./css/estilos.css">
+  <script src="./js/almacen.js"></script>
+</head>
+<body>
+  <main class="contenedor">
+    <header class="hero">
+      <div class="saludo-pildora" id="saludo-dia">☀️ ¡Bienvenida!</div>
+      <h1>Rincón de Juegos</h1>
+      <p>Elegí un juego y disfrutá sin apuro</p>
+      <div class="fila-tema-rapido">
+        <button type="button" class="btn-tema-rapido" id="btn-tema-rapido" aria-pressed="false">🌙 Modo oscuro</button>
+      </div>
+    </header>
+
+    <!-- Aviso amable para instalar como app en el celular -->
+    <section class="tarjeta-instalar" id="caja-instalar" hidden>
+      <p id="texto-instalar">Podés agregar Rincón de Juegos a la pantalla de tu celular para abrirlo a pantalla completa.</p>
+      <div class="acciones-instalar">
+        <button type="button" class="btn btn-verde btn-chico" id="btn-instalar">📲 Instalar en el celular</button>
+        <button type="button" class="btn btn-suave btn-chico" id="btn-cerrar-instalar">Ahora no</button>
+      </div>
+    </section>
+
+    <!-- Los 3 juegos principales -->
+    <nav class="lista-juegos" aria-label="Elegí un juego">
+      <!-- 1. Sudoku -->
+      <a href="./sudoku.html" class="tarjeta-juego tarjeta-sudoku">
+        <div class="icono-juego" aria-hidden="true">
+          <svg width="44" height="44" viewBox="0 0 48 48" fill="none">
+            <rect x="4" y="4" width="40" height="40" rx="8" stroke="currentColor" stroke-width="3.2"/>
+            <line x1="17.3" y1="4" x2="17.3" y2="44" stroke="currentColor" stroke-width="2.2" stroke-opacity="0.7"/>
+            <line x1="30.6" y1="4" x2="30.6" y2="44" stroke="currentColor" stroke-width="2.2" stroke-opacity="0.7"/>
+            <line x1="4" y1="17.3" x2="44" y2="17.3" stroke="currentColor" stroke-width="2.2" stroke-opacity="0.7"/>
+            <line x1="4" y1="30.6" x2="44" y2="30.6" stroke="currentColor" stroke-width="2.2" stroke-opacity="0.7"/>
+            <text x="10.5" y="14.5" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="800" font-family="Arial">5</text>
+            <text x="24" y="28" text-anchor="middle" fill="#FCE9BE" font-size="12" font-weight="900" font-family="Arial">9</text>
+            <text x="37.5" y="41" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="800" font-family="Arial">3</text>
+          </svg>
+        </div>
+        <div class="info-juego">
+          <h2>Sudoku</h2>
+          <p>Completá los números del 1 al 9 con calma</p>
+          <span class="etiqueta-progreso" id="estado-sudoku">Fácil · Medio · Difícil</span>
+        </div>
+        <span class="flecha-juego" aria-hidden="true">›</span>
+      </a>
+
+      <!-- 2. Mahjong Solitario -->
+      <a href="./mahjong.html" class="tarjeta-juego tarjeta-mahjong">
+        <div class="icono-juego" aria-hidden="true">
+          <svg width="44" height="44" viewBox="0 0 48 48" fill="none">
+            <rect x="6" y="7" width="32" height="36" rx="7" fill="#3E7764" stroke="#295244" stroke-width="1.6"/>
+            <rect x="10" y="4" width="32" height="36" rx="7" fill="#FFFDF8" stroke="#E4DAC7" stroke-width="2"/>
+            <text x="26" y="30" text-anchor="middle" font-family='"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP","MS Mincho",serif' font-size="24" font-weight="900" fill="#B8292F">中</text>
+          </svg>
+        </div>
+        <div class="info-juego">
+          <h2>Mahjong</h2>
+          <p>Encontrá las fichas iguales y despejá el tablero</p>
+          <span class="etiqueta-progreso" id="estado-mahjong">Fácil · Medio · Difícil</span>
+        </div>
+        <span class="flecha-juego" aria-hidden="true">›</span>
+      </a>
+
+      <!-- 3. Juego de Palabras -->
+      <a href="./palabras.html" class="tarjeta-juego tarjeta-palabras">
+        <div class="icono-juego" aria-hidden="true">
+          <svg width="44" height="44" viewBox="0 0 48 48" fill="none">
+            <rect x="4" y="9" width="22" height="24" rx="6" fill="#FFFDF8"/>
+            <text x="15" y="27" text-anchor="middle" fill="#314975" font-size="16" font-weight="900" font-family="Arial">A</text>
+            <rect x="22" y="16" width="22" height="24" rx="6" fill="#FCEBC2" stroke="#FFFFFF" stroke-width="2"/>
+            <text x="33" y="34" text-anchor="middle" fill="#7D5310" font-size="16" font-weight="900" font-family="Arial">B</text>
+          </svg>
+        </div>
+        <div class="info-juego">
+          <h2>Palabras</h2>
+          <p>Ordená las letras usando pistas cotidianas</p>
+          <span class="etiqueta-progreso" id="estado-palabras">0 de 90 resueltas</span>
+        </div>
+        <span class="flecha-juego" aria-hidden="true">›</span>
+      </a>
+    </nav>
+
+    <!-- Botones de Progreso y Ajustes -->
+    <section class="fila-inicio-extra">
+      <button type="button" class="btn btn-suave" id="btn-progreso">🏆 Mi progreso</button>
+      <button type="button" class="btn btn-suave" id="btn-ajustes">⚙️ Ajustes</button>
+    </section>
+
+    <footer class="pie-inicio">
+      Sin publicidades · Sin apuro · Funciona sin internet.<br>
+      <strong id="estado-red">Todo se guarda en este celular.</strong>
+    </footer>
+  </main>
+
+  <!-- Modal de Ajustes -->
+  <div class="modal-fondo" id="modal-ajustes" hidden role="dialog" aria-modal="true" aria-labelledby="titulo-ajustes">
+    <div class="modal-caja">
+      <h2 class="modal-titulo" id="titulo-ajustes">Ajustes</h2>
+      <p class="modal-subtitulo">Acomodalo como te resulte más cómodo</p>
+
+      <div class="bloque-ajuste">
+        <span class="titulo-ajuste">Tamaño de letra</span>
+        <div class="opciones-letra" role="group" aria-label="Tamaño de letra">
+          <button type="button" class="chip-ajuste" data-letra-btn="normal">Normal</button>
+          <button type="button" class="chip-ajuste" data-letra-btn="grande">Grande</button>
+          <button type="button" class="chip-ajuste" data-letra-btn="muy-grande">Muy grande</button>
+        </div>
+      </div>
+
+      <div class="bloque-ajuste">
+        <div class="fila-interruptor">
+          <div>
+            <div class="titulo-ajuste" style="margin-bottom:2px;">Modo oscuro</div>
+            <div class="desc-ajuste">Fondo oscuro suave para descansar la vista</div>
+          </div>
+          <button type="button" class="interruptor" id="toggle-tema">No</button>
+        </div>
+      </div>
+
+      <div class="bloque-ajuste">
+        <div class="fila-interruptor">
+          <div>
+            <div class="titulo-ajuste" style="margin-bottom:2px;">Contraste reforzado</div>
+            <div class="desc-ajuste">Bordes y letras un poco más oscuros</div>
+          </div>
+          <button type="button" class="interruptor" id="toggle-contraste">No</button>
+        </div>
+      </div>
+
+      <div class="bloque-ajuste">
+        <div class="fila-interruptor">
+          <div>
+            <div class="titulo-ajuste" style="margin-bottom:2px;">Sonidos suaves</div>
+            <div class="desc-ajuste">Tonitos alegres al tocar o ganar</div>
+          </div>
+          <button type="button" class="interruptor" id="toggle-sonido">Sí</button>
+        </div>
+      </div>
+
+      <div class="bloque-ajuste">
+        <div class="fila-interruptor">
+          <div>
+            <div class="titulo-ajuste" style="margin-bottom:2px;">Mostrar reloj</div>
+            <div class="desc-ajuste">Opcional, solo si te gusta ver el tiempo</div>
+          </div>
+          <button type="button" class="interruptor" id="toggle-reloj">No</button>
+        </div>
+      </div>
+
+      <div class="bloque-ajuste">
+        <span class="titulo-ajuste">Reiniciar progreso</span>
+        <button type="button" class="btn btn-peligro btn-chico btn-ancho" id="btn-pedir-reinicio">Borrar partidas y puntajes guardados</button>
+        <div id="confirmar-reinicio" hidden style="margin-top:10px; text-align:center;">
+          <p style="margin:0 0 8px; font-size:0.92rem; color:#8A2E2E; font-weight:700;">¿Segura que querés empezar todo de cero?</p>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-suave btn-chico" style="flex:1;" id="btn-cancelar-reinicio">Cancelar</button>
+            <button type="button" class="btn btn-peligro btn-chico" style="flex:1;" id="btn-confirmar-reinicio">Sí, reiniciar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-botones">
+        <button type="button" class="btn btn-verde btn-ancho" id="btn-cerrar-ajustes">Listo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Progreso -->
+  <div class="modal-fondo" id="modal-progreso" hidden role="dialog" aria-modal="true" aria-labelledby="titulo-progreso">
+    <div class="modal-caja">
+      <div class="modal-icono-grande" aria-hidden="true">🌷</div>
+      <h2 class="modal-titulo" id="titulo-progreso">Tu progreso</h2>
+      <p class="modal-subtitulo">¡Cada partida es un ratito lindo para vos!</p>
+
+      <div class="grilla-estadisticas">
+        <div class="caja-stat">
+          <span class="num" id="stat-sudoku">0</span>
+          <span class="etq">Sudokus</span>
+        </div>
+        <div class="caja-stat">
+          <span class="num" id="stat-mahjong">0</span>
+          <span class="etq">Mahjong</span>
+        </div>
+        <div class="caja-stat">
+          <span class="num" id="stat-palabras">0</span>
+          <span class="etq">Palabras</span>
+        </div>
+      </div>
+
+      <div class="panel" style="padding:12px 14px; margin-bottom:0; background:var(--fondo-suave);">
+        <div style="font-size:0.92rem; font-weight:700; margin-bottom:4px;">Sudokus completados por nivel:</div>
+        <div style="display:flex; justify-content:space-between; font-size:0.92rem; color:var(--texto-suave); margin-bottom:10px;">
+          <span>Fácil: <strong id="stat-s-facil" style="color:var(--texto);">0</strong></span>
+          <span>Medio: <strong id="stat-s-medio" style="color:var(--texto);">0</strong></span>
+          <span>Difícil: <strong id="stat-s-dificil" style="color:var(--texto);">0</strong></span>
+        </div>
+        <div style="font-size:0.92rem; font-weight:700; margin-bottom:4px;">Mahjong ganados por nivel:</div>
+        <div style="display:flex; justify-content:space-between; font-size:0.92rem; color:var(--texto-suave);">
+          <span>Fácil: <strong id="stat-m-facil" style="color:var(--texto);">0</strong></span>
+          <span>Medio: <strong id="stat-m-medio" style="color:var(--texto);">0</strong></span>
+          <span>Difícil: <strong id="stat-m-dificil" style="color:var(--texto);">0</strong></span>
+        </div>
+      </div>
+
+      <div class="modal-botones">
+        <button type="button" class="btn btn-verde btn-ancho" id="btn-cerrar-progreso">Seguir jugando</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/pwa.js"></script>
+  <script>
+    (function () {
+      function actualizarSaludo() {
+        const hora = new Date().getHours();
+        const el = document.getElementById('saludo-dia');
+        if (!el) return;
+        if (hora >= 5 && hora < 12) el.textContent = '☀️ ¡Buenos días!';
+        else if (hora >= 12 && hora < 20) el.textContent = '🌼 ¡Buenas tardes!';
+        else el.textContent = '🌙 ¡Buenas noches!';
+      }
+
+      function actualizarResumen() {
+        const p = Almacen.obtenerProgreso();
+        const totalSudoku =
+          (p.sudokuGanados.facil || 0) +
+          (p.sudokuGanados.medio || 0) +
+          (p.sudokuGanados.dificil || 0);
+
+        const sEstado = Almacen.leerJSON('sudoku_estado', null);
+        const badgeSudoku = document.getElementById('estado-sudoku');
+        if (badgeSudoku) {
+          if (sEstado && !sEstado.terminado) {
+            const nombreDif = { facil: 'Fácil', medio: 'Medio', dificil: 'Difícil' }[sEstado.dificultad] || '';
+            badgeSudoku.textContent = `▶ Continuar (${nombreDif})`;
+          } else if (totalSudoku > 0) {
+            badgeSudoku.textContent = `✓ ${totalSudoku} ${totalSudoku === 1 ? 'completado' : 'completados'}`;
+          } else {
+            badgeSudoku.textContent = 'Fácil · Medio · Difícil';
+          }
+        }
+
+        const mEstado = Almacen.leerJSON('mahjong_estado', null);
+        const badgeMahjong = document.getElementById('estado-mahjong');
+        if (badgeMahjong) {
+          if (mEstado && !mEstado.terminado && Array.isArray(mEstado.fichas) && mEstado.fichas.some(f => f.activa)) {
+            const restantes = mEstado.fichas.filter(f => f.activa).length;
+            const nombreDif = { facil: 'Fácil', medio: 'Medio', dificil: 'Difícil' }[mEstado.dificultad] || '';
+            badgeMahjong.textContent = nombreDif
+              ? `▶ Continuar (${nombreDif} · ${restantes})`
+              : `▶ Continuar (${restantes} fichas)`;
+          } else if (p.mahjongGanados > 0) {
+            badgeMahjong.textContent = `✓ ${p.mahjongGanados} ${p.mahjongGanados === 1 ? 'ganada' : 'ganadas'}`;
+          } else {
+            badgeMahjong.textContent = 'Fácil · Medio · Difícil';
+          }
+        }
+
+        const totalPalabras = Almacen.leerJSON('palabras_total', 90);
+        const badgePalabras = document.getElementById('estado-palabras');
+        if (badgePalabras) {
+          const resueltas = p.palabrasResueltas.length;
+          badgePalabras.textContent = `${resueltas} de ${totalPalabras} resueltas`;
+        }
+
+        document.getElementById('stat-sudoku').textContent = totalSudoku;
+        document.getElementById('stat-mahjong').textContent = p.mahjongGanados;
+        document.getElementById('stat-palabras').textContent = p.palabrasResueltas.length;
+        document.getElementById('stat-s-facil').textContent = p.sudokuGanados.facil || 0;
+        document.getElementById('stat-s-medio').textContent = p.sudokuGanados.medio || 0;
+        document.getElementById('stat-s-dificil').textContent = p.sudokuGanados.dificil || 0;
+        const mPorNivel = p.mahjongGanadosPorNivel || {};
+        document.getElementById('stat-m-facil').textContent = mPorNivel.facil || 0;
+        document.getElementById('stat-m-medio').textContent = mPorNivel.medio || 0;
+        document.getElementById('stat-m-dificil').textContent = mPorNivel.dificil || 0;
+      }
+
+      function pintarAjustes() {
+        const a = Almacen.obtenerAjustes();
+        document.querySelectorAll('[data-letra-btn]').forEach((btn) => {
+          btn.classList.toggle('activa', btn.getAttribute('data-letra-btn') === a.tamanoLetra);
+        });
+        const tTema = document.getElementById('toggle-tema');
+        const esOscuro = a.tema === 'oscuro';
+        if (tTema) {
+          tTema.classList.toggle('activo', esOscuro);
+          tTema.textContent = esOscuro ? 'Sí' : 'No';
+        }
+        const btnTemaRapido = document.getElementById('btn-tema-rapido');
+        if (btnTemaRapido) {
+          btnTemaRapido.textContent = esOscuro ? '☀️ Modo claro' : '🌙 Modo oscuro';
+          btnTemaRapido.setAttribute('aria-pressed', esOscuro ? 'true' : 'false');
+        }
+
+        const tContraste = document.getElementById('toggle-contraste');
+        tContraste.classList.toggle('activo', !!a.altoContraste);
+        tContraste.textContent = a.altoContraste ? 'Sí' : 'No';
+
+        const tSonido = document.getElementById('toggle-sonido');
+        tSonido.classList.toggle('activo', !!a.sonido);
+        tSonido.textContent = a.sonido ? 'Sí' : 'No';
+
+        const tReloj = document.getElementById('toggle-reloj');
+        tReloj.classList.toggle('activo', !!a.mostrarReloj);
+        tReloj.textContent = a.mostrarReloj ? 'Sí' : 'No';
+      }
+
+      function actualizarEstadoRed() {
+        const el = document.getElementById('estado-red');
+        if (!el) return;
+        el.textContent = navigator.onLine
+          ? 'Conectada · Todo se guarda en este celular.'
+          : 'Sin internet · Seguís pudiendo jugar igual.';
+      }
+
+      const modalAjustes = document.getElementById('modal-ajustes');
+      const modalProgreso = document.getElementById('modal-progreso');
+      const confReinicio = document.getElementById('confirmar-reinicio');
+
+      document.getElementById('btn-ajustes').addEventListener('click', () => {
+        Almacen.Sonido.toque();
+        pintarAjustes();
+        confReinicio.hidden = true;
+        modalAjustes.hidden = false;
+      });
+      document.getElementById('btn-cerrar-ajustes').addEventListener('click', () => {
+        Almacen.Sonido.toque();
+        modalAjustes.hidden = true;
+      });
+
+      document.getElementById('btn-progreso').addEventListener('click', () => {
+        Almacen.Sonido.toque();
+        actualizarResumen();
+        modalProgreso.hidden = false;
+      });
+      document.getElementById('btn-cerrar-progreso').addEventListener('click', () => {
+        Almacen.Sonido.toque();
+        modalProgreso.hidden = true;
+      });
+
+      [modalAjustes, modalProgreso].forEach((m) => {
+        m.addEventListener('click', (e) => {
+          if (e.target === m) m.hidden = true;
+        });
+      });
+
+      document.querySelectorAll('[data-letra-btn]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          Almacen.guardarAjustes({ tamanoLetra: btn.getAttribute('data-letra-btn') });
+          Almacen.Sonido.toque();
+          pintarAjustes();
+        });
+      });
+
+      function alternarTema() {
+        const a = Almacen.obtenerAjustes();
+        Almacen.guardarAjustes({ tema: a.tema === 'oscuro' ? 'claro' : 'oscuro' });
+        Almacen.Sonido.toque();
+        pintarAjustes();
+      }
+
+      document.getElementById('toggle-tema').addEventListener('click', alternarTema);
+      document.getElementById('btn-tema-rapido').addEventListener('click', alternarTema);
+
+      document.getElementById('toggle-contraste').addEventListener('click', () => {
+        const a = Almacen.obtenerAjustes();
+        Almacen.guardarAjustes({ altoContraste: !a.altoContraste });
+        Almacen.Sonido.toque();
+        pintarAjustes();
+      });
+
+      document.getElementById('toggle-sonido').addEventListener('click', () => {
+        const a = Almacen.obtenerAjustes();
+        Almacen.guardarAjustes({ sonido: !a.sonido });
+        Almacen.Sonido.toque();
+        pintarAjustes();
+      });
+
+      document.getElementById('toggle-reloj').addEventListener('click', () => {
+        const a = Almacen.obtenerAjustes();
+        Almacen.guardarAjustes({ mostrarReloj: !a.mostrarReloj });
+        Almacen.Sonido.toque();
+        pintarAjustes();
+      });
+
+      document.getElementById('btn-pedir-reinicio').addEventListener('click', () => {
+        confReinicio.hidden = false;
+      });
+      document.getElementById('btn-cancelar-reinicio').addEventListener('click', () => {
+        confReinicio.hidden = true;
+      });
+      document.getElementById('btn-confirmar-reinicio').addEventListener('click', () => {
+        Almacen.reiniciarTodoElProgreso();
+        confReinicio.hidden = true;
+        modalAjustes.hidden = true;
+        actualizarResumen();
+      });
+
+      window.addEventListener('online', actualizarEstadoRed);
+      window.addEventListener('offline', actualizarEstadoRed);
+
+      actualizarSaludo();
+      actualizarResumen();
+      actualizarEstadoRed();
+      pintarAjustes();
+    })();
+  </script>
+</body>
+</html>

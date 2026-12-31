@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es" data-letra="grande" data-contraste="suave">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#44629A">
+  <title>Palabras · Rincón de Juegos</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./css/estilos.css">
+  <script src="./js/almacen.js"></script>
+</head>
+<body>
+  <main class="contenedor-juego">
+    <header class="barra-superior">
+      <a href="./index.html" class="btn-volver" aria-label="Volver al inicio">← Inicio</a>
+      <h1 class="titulo-barra">Palabras</h1>
+      <button type="button" class="btn-icono" id="btn-saltar-palabra" title="Cambiar palabra">Otra</button>
+    </header>
+
+    <div class="selector-dificultad tema-azul" role="group" aria-label="Elegí la dificultad">
+      <button type="button" class="chip-dificultad activa" data-pal-dif="facil">Fácil<span class="sub-chip">3-4 letras</span></button>
+      <button type="button" class="chip-dificultad" data-pal-dif="medio">Medio<span class="sub-chip">5-6 letras</span></button>
+      <button type="button" class="chip-dificultad" data-pal-dif="dificil">Difícil<span class="sub-chip">7-8 letras</span></button>
+    </div>
+
+    <div class="panel" style="padding:12px 14px; margin-bottom:10px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:0.92rem; font-weight:700;">
+        <span id="pal-contador">Nivel Fácil: 0 de 30</span>
+        <span id="pal-estado-red" style="font-size:0.8rem; color:var(--texto-suave); font-weight:600;">Cargando…</span>
+      </div>
+      <div class="barra-progreso" aria-hidden="true">
+        <div class="barra-progreso-relleno" id="pal-barra" style="width:0%;"></div>
+      </div>
+    </div>
+
+    <section class="tarjeta-pista" aria-live="polite">
+      <span class="etiqueta-categoria" id="pal-categoria">Categoría</span>
+      <p class="texto-pista" id="pal-pista">Cargando las palabras…</p>
+    </section>
+
+    <div class="mensaje-guia" id="pal-mensaje" role="status" aria-live="polite">
+      Tocá las letras de abajo para armar la palabra.
+    </div>
+
+    <section class="casillas-palabra" id="pal-casillas" aria-label="Palabra en construcción"></section>
+
+    <section class="banco-letras" id="pal-banco" aria-label="Letras mezcladas"></section>
+
+    <section class="acciones-palabras" aria-label="Herramientas">
+      <button type="button" class="btn-accion" id="btn-pal-borrar">
+        <span class="emoji-acc" aria-hidden="true">⌫</span>
+        <span>Borrar</span>
+      </button>
+      <button type="button" class="btn-accion" id="btn-pal-mezclar">
+        <span class="emoji-acc" aria-hidden="true">🔀</span>
+        <span>Mezclar</span>
+      </button>
+      <button type="button" class="btn-accion" id="btn-pal-pista">
+        <span class="emoji-acc" aria-hidden="true">💡</span>
+        <span>Pista</span>
+      </button>
+    </section>
+
+    <p class="leyenda-mahjong">
+      También podés tocar una letra ya puesta arriba para devolverla abajo.
+    </p>
+  </main>
+
+  <!-- Modal: palabra acertada -->
+  <div class="modal-fondo" id="modal-pal-ok" hidden role="dialog" aria-modal="true" aria-labelledby="titulo-pal-ok">
+    <div class="modal-caja">
+      <div class="modal-icono-grande" aria-hidden="true">🌟</div>
+      <h2 class="modal-titulo" id="titulo-pal-ok">¡Muy bien!</h2>
+      <div class="palabra-revelada" id="pal-revelada">MATE</div>
+      <p class="modal-subtitulo" id="texto-pal-ok">¡Acertaste la palabra! Seguimos con la próxima.</p>
+      <div class="modal-botones">
+        <button type="button" class="btn btn-azul btn-ancho" id="btn-pal-siguiente">Siguiente palabra →</button>
+        <a href="./index.html" class="btn btn-suave btn-ancho">Volver al inicio</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: nivel completado -->
+  <div class="modal-fondo" id="modal-pal-fin" hidden role="dialog" aria-modal="true" aria-labelledby="titulo-pal-fin">
+    <div class="modal-caja">
+      <div class="modal-icono-grande" aria-hidden="true">🏆</div>
+      <h2 class="modal-titulo" id="titulo-pal-fin">¡Completaste este nivel!</h2>
+      <p class="modal-subtitulo" id="texto-pal-fin">¡Felicitaciones! Resolviste todas las palabras de este nivel.</p>
+      <div class="modal-botones">
+        <button type="button" class="btn btn-azul btn-ancho" id="btn-pal-reiniciar">Volver a jugar este nivel</button>
+        <a href="./index.html" class="btn btn-suave btn-ancho">Volver al inicio</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/pwa.js"></script>
+  <script src="./js/palabras.js"></script>
+</body>
+</html>
